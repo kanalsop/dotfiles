@@ -1,0 +1,4 @@
+# Follow the macOS appearance (requires bat >= 0.25).
+--theme="auto:system"
+--theme-dark="Catppuccin Mocha"
+--theme-light="Catppuccin Latte"
