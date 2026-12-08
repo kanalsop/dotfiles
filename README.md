@@ -16,6 +16,10 @@
   Ubuntu の標準 apt リポジトリから導入するパッケージの一覧です。
 - `.stowrc`
   macOS が生成する `.DS_Store` を Stow の対象から除外します。Stow はリポジトリのルートで実行してください。
+- `bat-macos/.config/bat/config`
+  macOS で使う bat の設定です。外観モードに合わせて Catppuccin Mocha / Latte を切り替えます（bat 0.25 以上）。
+- `bat-linux/.config/bat/`
+  Ubuntu で使う bat の設定と Catppuccin Mocha テーマです。`apt` の bat 0.24 は macOS 用の設定を解釈できず、Catppuccin も同梱していないため分けています。テーマは [catppuccin/bat](https://github.com/catppuccin/bat/tree/6810349b28055dce54076712fc05fc68da4b8ec0)（MIT）から取得しています。
 - `ghostty/.config/ghostty/config`
   macOS ローカルで使う Ghostty の設定です。
 - `code/Library/Application Support/Code/User/`
@@ -53,7 +57,7 @@
 git clone git@github.com:kanalsop/dotfiles.git ~/dotfiles && \
 cd ~/dotfiles && \
 brew bundle --no-upgrade --file=Brewfile && \
-stow zsh ghostty code openin && \
+stow zsh bat-macos ghostty code openin && \
 ~/.local/bin/openin-setup && \
 bash agents/install.sh
 ```
@@ -109,7 +113,7 @@ Ghostty と VS Code の設定で指定しているフォントは次のとおり
 cd ~/dotfiles && \
 git pull && \
 brew bundle --no-upgrade --file=Brewfile && \
-stow zsh ghostty code openin && \
+stow zsh bat-macos ghostty code openin && \
 openin-setup && \
 vscode-setup && \
 bash agents/install.sh && \
@@ -178,9 +182,12 @@ sudo apt install -y eza
 その後、zsh の設定とエージェントハーネスを反映します。
 
 ```sh
-stow zsh && \
+stow zsh bat-linux && \
+batcat cache --build && \
 bash agents/install.sh
 ```
+
+`batcat cache --build` は `bat-linux` の Catppuccin Mocha テーマを bat に登録します。テーマファイルを更新したときも再実行してください。
 
 `linux.zsh` は Codex CLI などのユーザーコマンド用に `~/.local/bin` を、`apt` がインストールする `/usr/bin/bwrap` を Codex CLI が確実に検出できるように `/usr/bin` を PATH へ明示的に追加します。
 
@@ -230,7 +237,8 @@ cd ~/dotfiles && \
 git pull && \
 sudo apt update && \
 xargs -r -a packages/ubuntu-apt.txt sudo apt install -y && \
-stow zsh && \
+stow zsh bat-linux && \
+batcat cache --build && \
 bash agents/install.sh && \
 exec zsh
 ```
