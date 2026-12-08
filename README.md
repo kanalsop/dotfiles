@@ -39,7 +39,7 @@
 - `zsh/.config/zsh/macos.zsh`
   Homebrew、`~/.local/bin`、nvm、OpenJDK など macOS 固有の PATH 設定です。
 - `zsh/.config/zsh/linux.zsh`
-  `~/.local/bin` と、Codex CLI が `bwrap` を検出するための `/usr/bin` など、Linux 側の PATH 設定です。
+  `~/.local/bin` と、Codex CLI が `bwrap` を検出するための `/usr/bin` など、Linux 側の PATH 設定です。SSH 接続時に `COLORTERM` が空なら `truecolor` を設定します。
 - `zsh/.local/bin/linux-setup`
   Ubuntu 上で Codex CLI、`bubblewrap`、AppArmor profile をセットアップし、Linux sandbox の動作を検証する補助コマンドです。
 - `agents/`
