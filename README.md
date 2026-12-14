@@ -19,7 +19,7 @@
 - `bat-macos/.config/bat/config`
   macOS で使う bat の設定です。外観モードに合わせて Catppuccin Mocha / Latte を切り替えます（bat 0.25 以上）。
 - `bat-linux/.config/bat/`
-  Ubuntu で使う bat の設定と Catppuccin Mocha テーマです。`apt` の bat 0.24 は macOS 用の設定を解釈できず、Catppuccin も同梱していないため分けています。テーマは [catppuccin/bat](https://github.com/catppuccin/bat/tree/6810349b28055dce54076712fc05fc68da4b8ec0)（MIT）から取得しています。
+  Linux uses the built-in `ansi` theme to follow the terminal palette over SSH. The optional Catppuccin Mocha theme comes from [catppuccin/bat](https://github.com/catppuccin/bat/tree/6810349b28055dce54076712fc05fc68da4b8ec0) (MIT).
 - `ghostty/.config/ghostty/config`
   macOS ローカルで使う Ghostty の設定です。
 - `code/Library/Application Support/Code/User/`
@@ -183,11 +183,10 @@ sudo apt install -y eza
 
 ```sh
 stow zsh bat-linux && \
-batcat cache --build && \
 bash agents/install.sh
 ```
 
-`batcat cache --build` は `bat-linux` の Catppuccin Mocha テーマを bat に登録します。テーマファイルを更新したときも再実行してください。
+To use the optional Catppuccin Mocha theme, run `batcat cache --build` and select it with `batcat --theme="Catppuccin Mocha"`.
 
 `linux.zsh` は Codex CLI などのユーザーコマンド用に `~/.local/bin` を、`apt` がインストールする `/usr/bin/bwrap` を Codex CLI が確実に検出できるように `/usr/bin` を PATH へ明示的に追加します。
 
@@ -238,7 +237,6 @@ git pull && \
 sudo apt update && \
 xargs -r -a packages/ubuntu-apt.txt sudo apt install -y && \
 stow zsh bat-linux && \
-batcat cache --build && \
 bash agents/install.sh && \
 exec zsh
 ```

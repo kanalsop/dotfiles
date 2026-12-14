@@ -1,3 +1,1 @@
-# Ubuntu's bat 0.24 cannot follow the terminal appearance or bundle Catppuccin.
-# The theme file lives in themes/; run `batcat cache --build` after it changes.
---theme="Catppuccin Mocha"
+--theme="ansi"
